@@ -1,0 +1,112 @@
+{
+  "review_date": "2026-11-28",
+  "reported_build": "0.7.50",
+  "build_evidence": "Project owner explicitly confirmed 0.7.50 after the recording was reviewed; no version screen or image hash is visible.",
+  "source": {
+    "path": "incoming/20261127_202200.mp4",
+    "sha256": "f14d45310ca3db0dcc7c1e2e5f1aa0961f829df906e5bc3ce7e710d202c0a70f",
+    "bytes": 52402442,
+    "duration_seconds": 58.042922,
+    "video_size": [
+      1280,
+      720
+    ]
+  },
+  "platform_evidence": "Physical hardware according to owner/tester report; clip photographs a monitor. Exact console/loader/video setup is not established by the clip.",
+  "inspection": {
+    "method": "FFmpeg decoded one frame per second across the 58-second clip; full-resolution menu/damage frames and quarter-second samples around six transitions inspected visually.",
+    "artifacts": "work/ui/ranged-attack-investigation/20261127-video",
+    "timing": "Times below are approximate, not frame-exact transition measurements.",
+    "audio": "Audio stream present, but not reviewed; no claim about audible sound or voice continuity."
+  },
+  "setup": {
+    "map": "Rocky battle map; mission identifier not visible",
+    "turn": 2,
+    "funds": 20800,
+    "cut_in_setting": "Cut-In ALL"
+  },
+  "exchanges": [
+    {
+      "actor": "Clovis / Baldock",
+      "weapon": "Wired Break Arm",
+      "menu_range": "1~2",
+      "target": "Deck Bustite",
+      "counter_weapon": "Presion Gun",
+      "timeline": [
+        {
+          "seconds": "~2.5",
+          "observed": "Wired Break Arm selected."
+        },
+        {
+          "seconds": "~11.5-14.75",
+          "observed": "Battle preview, terrain, units, portrait and attack dialogue render."
+        },
+        {
+          "seconds": "~15-19.75",
+          "observed": "Scene goes black inside visible blue battle bands. Defender portrait, dialogue and damage 76 appear over the missing scene."
+        },
+        {
+          "seconds": "~20-21.75",
+          "observed": "Terrain/units return for the enemy counterattack introduction."
+        },
+        {
+          "seconds": "~22-27.75",
+          "observed": "Scene disappears again. Clovis portrait, hit reaction and damage 25 remain visible."
+        },
+        {
+          "seconds": "~28-29",
+          "observed": "Tactical map and EXP 5 / Funds 0 result return; unit selection resumes."
+        }
+      ]
+    },
+    {
+      "actor": "Ai / Vishal",
+      "weapon": "Zein Rifle",
+      "menu_range": "3~6",
+      "target": "Deck Bustite",
+      "counter_weapon": "Garm Missile",
+      "timeline": [
+        {
+          "seconds": "~33",
+          "observed": "Zein Rifle selected; ammo 18/20 shown."
+        },
+        {
+          "seconds": "~38.5-41.25",
+          "observed": "Preview and attack-introduction terrain/units/portrait render."
+        },
+        {
+          "seconds": "~41.5-47",
+          "observed": "Scene disappears. Enemy hit reaction and damage 83 render over black."
+        },
+        {
+          "seconds": "~47.25-49",
+          "observed": "Terrain/units return for the enemy counterattack introduction."
+        },
+        {
+          "seconds": "~49.5-56",
+          "observed": "Scene disappears again; Ai portrait, dialogue and damage 63 render over black."
+        },
+        {
+          "seconds": "~56.5-57",
+          "observed": "Tactical map and EXP 9 / Funds 0 result return."
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    "This recording demonstrates an attack-phase visual failure while the combat sequence continues; it does not show a game freeze or permanent black screen.",
+    "Background/units disappear together, while battle bands, portraits, dialogue and damage overlays remain drawable.",
+    "Four attack phases are affected: two player-initiated attacks and their enemy counterattacks. This supports both-side involvement, but does not independently test every weapon or an autonomous CPU turn.",
+    "The failure begins after the attack introduction and clears between phases and at the end of each exchange. Focus investigation on the shared transition into attack presentation and restoration of scene rendering.",
+    "Floating numbers behave as damage overlays (76, 25, 83, 63 here). Missing target graphics explain why they appear isolated; correct positioning cannot be certified until the scene is restored.",
+    "Confirmed build 0.7.50 places this failure before the 0.7.51 UI-only changes. No hardware fix or root cause is established by this recording."
+  ],
+  "next_checks": [
+    "Reproduce these exact weapons with Cut-In ALL in the hardware diagnostic; retain Flycast as the passing control.",
+    "Trace shared attack entry/exit, scene visibility/fade state, clipping and graphics allocation/transfer state; use the continuing overlays and successful return to map as comparison points.",
+    "Compare Cut-In ALL with other cut-in settings and a range-1 melee control on the same image/hardware; these comparisons are not present in this clip.",
+    "Record exact hardware/loader/video configuration and image identity before attributing the failure to a specific code change."
+  ],
+  "new_build_created": false,
+  "fix_claimed": false
+}

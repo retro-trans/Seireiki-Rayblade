@@ -1,0 +1,317 @@
+{
+  "version": "0.7.56",
+  "baseline": "0.7.51",
+  "date": "2026-12-17",
+  "diagnostic": true,
+  "fix_claimed": false,
+  "source_executable_sha256": "8f9a660cc3f586df2c3b34a5989acaa35d69e43118537852521a27399a4a75e1",
+  "executable_sha256": "6cb6959f4492aab140d70e28af2757cfda57bf0a3c9513e63abc8056fce445a4",
+  "changed_bytes": 33,
+  "helper": "0x8c07bbac",
+  "helper_bytes": 48,
+  "reference": "https://segaretro.org/images/7/78/DreamcastDevBoxSystemArchitecture.pdf#page=175",
+  "finding": "The 0.7.51 split dispatcher emits Y max 17, outside the documented 0 to 14. The right pane also extends to X 21 beyond the 640-pixel viewport. Earlier synthetic rectangles stopped at source row 6.",
+  "scope": "Keep the doubled minima. Cap inclusive mode 2 maxima at column 19 and row 14 in the private copy before SDK conversion. All assets and the rest of 0.7.51 are unchanged. No diagnostic colors.",
+  "hardware_result": "Passed per project owner on 2026-12-20. Individual attacks, counters and configurations were not separately listed.",
+  "scope_note": "This historical record identifies the local test DCP. Public packaging uses the same game files with separate release metadata.",
+  "published": false,
+  "native_validation": {
+    "version": "0.7.56",
+    "executable_sha256": "6cb6959f4492aab140d70e28af2757cfda57bf0a3c9513e63abc8056fce445a4",
+    "mode_2": {
+      "boxes": [
+        [
+          [
+            0,
+            0,
+            4,
+            8
+          ],
+          [
+            0,
+            0,
+            9,
+            14
+          ]
+        ],
+        [
+          [
+            5,
+            0,
+            10,
+            8
+          ],
+          [
+            10,
+            0,
+            19,
+            14
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            10,
+            3
+          ],
+          [
+            0,
+            0,
+            19,
+            7
+          ]
+        ],
+        [
+          [
+            0,
+            4,
+            10,
+            8
+          ],
+          [
+            0,
+            8,
+            19,
+            14
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            9,
+            7
+          ],
+          [
+            0,
+            0,
+            19,
+            14
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            4,
+            6
+          ],
+          [
+            0,
+            0,
+            9,
+            13
+          ]
+        ],
+        [
+          [
+            5,
+            0,
+            9,
+            6
+          ],
+          [
+            10,
+            0,
+            19,
+            13
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            7,
+            5
+          ],
+          [
+            2,
+            4,
+            15,
+            11
+          ]
+        ]
+      ],
+      "previous_modes": [
+        0,
+        2
+      ],
+      "instructions": 26350
+    },
+    "unchanged_modes": [
+      0,
+      1
+    ],
+    "frames": [
+      {
+        "fixture": "animated-split-0722",
+        "ram_sha256": "57dceafbddfe5e3c6c3be6ddd50af085c2439029c0c32123d7ae47944b312564",
+        "baseline_instructions": 213004,
+        "instructions": 213301,
+        "raw_draws": 27,
+        "sprites": 3,
+        "packets": 548,
+        "changed_clip_packets": 66,
+        "unused_word_changes": 73,
+        "original": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            17
+          ],
+          [
+            10,
+            0,
+            21,
+            17
+          ]
+        ],
+        "bounded": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            14
+          ],
+          [
+            10,
+            0,
+            19,
+            14
+          ]
+        ]
+      },
+      {
+        "fixture": "split-final-0723",
+        "ram_sha256": "1831322802e56d2c2f4c43559f1378096e42ab5e661b82d18655daec6ca8117a",
+        "baseline_instructions": 213074,
+        "instructions": 213371,
+        "raw_draws": 27,
+        "sprites": 3,
+        "packets": 548,
+        "changed_clip_packets": 66,
+        "unused_word_changes": 73,
+        "original": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            17
+          ],
+          [
+            10,
+            0,
+            21,
+            17
+          ]
+        ],
+        "bounded": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            14
+          ],
+          [
+            10,
+            0,
+            19,
+            14
+          ]
+        ]
+      },
+      {
+        "fixture": "battle-split-0722",
+        "ram_sha256": "c0797031e0c1dd93d6c0c3caf4ffc107ae69128b872e6c0a9a6790bdee3f391c",
+        "baseline_instructions": 103682,
+        "instructions": 103682,
+        "raw_draws": 0,
+        "sprites": 40,
+        "packets": 200,
+        "changed_clip_packets": 0,
+        "unused_word_changes": 0,
+        "original": [],
+        "bounded": []
+      },
+      {
+        "fixture": "forecast-0723",
+        "ram_sha256": "1d20aaa8fc9024b931c117a2f71e8e807c466e6d6b12f710eecea0c22a522d39",
+        "baseline_instructions": 103672,
+        "instructions": 103672,
+        "raw_draws": 0,
+        "sprites": 40,
+        "packets": 200,
+        "changed_clip_packets": 0,
+        "unused_word_changes": 0,
+        "original": [],
+        "bounded": []
+      },
+      {
+        "fixture": "after-combat-0723",
+        "ram_sha256": "52adb9c4ec21e3617b8faabbfa3dc7f9dcb090ba131e6675f31d9bff3bf7dbd6",
+        "baseline_instructions": 73110,
+        "instructions": 73110,
+        "raw_draws": 2,
+        "sprites": 3,
+        "packets": 25,
+        "changed_clip_packets": 0,
+        "unused_word_changes": 0,
+        "original": [],
+        "bounded": []
+      }
+    ],
+    "result": "SDK clip packets and pixel bounds checked. Raw draws and sprite calls match 0.7.51. Packet differences limited to clip maxima and unused store-queue word 7.",
+    "limits": [
+      "Historical emulator RAM with preloaded resources. Exact attack phase unknown.",
+      "No GPU rasterization or physical Dreamcast replay. Hardware confirmation pending."
+    ]
+  },
+  "DCP": {
+    "version": "0.7.56",
+    "asset": "work/output/dcp-0.7.56-diagnostic/Rayblade-English-v0.7.56-CLIP-BOUNDS-DIAGNOSTIC.dcp",
+    "bytes": 4622268,
+    "sha256": "6725bd47e867f2015ee9d312f50c894650395fb14b2972468e0a7e0678d91e27",
+    "metadata": {
+      "retro_trans_dcp": 1,
+      "game_id": "seireiki-rayblade",
+      "source_version": "original",
+      "version": "0.7.56",
+      "diagnostic": true,
+      "baseline": "0.7.51",
+      "game_files": 140,
+      "font": "Native Skies 1x only",
+      "source_tree_sha256": "81addd42981923ba95636d06e912598b61f275069082cef62938add7d0416db3",
+      "target_tree_sha256": "6879490c8da3ebfdef3595861971b65d2672d5070900c7a3bb8ff3b8f2baf1fd",
+      "bootsector_invariant_sha256": "05aadce6ab93f677cb121cbb1c7135d34ef516848976e66d4fdad81597148853",
+      "investigation": "Clamp inclusive tile maxima to 19 and 14. Hardware result pending."
+    },
+    "published": false,
+    "validation": "All 140 files, boot invariants and audio verified after DCP application"
+  }
+}

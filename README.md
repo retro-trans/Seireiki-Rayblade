@@ -10,36 +10,34 @@ The translation is a work in progress. Bug reports, Japanese-to-English proofrea
 
 ## Play it
 
-The current release is **[v0.7.51](https://github.com/retro-trans/Seireiki-Rayblade/releases/tag/v0.7.51)**. It fixes album captions/title, small battle labels, sorting-label overflow and weapon P/W marker placement, while preserving the Native **1x font** and earlier New Game/mission-dialogue runtime repairs. See the [release notes](docs/releases/v0.7.51.md).
-
-**Known hardware issue:** long-range attacks can show a black scene with no animation, for both player and CPU. This remains unresolved in 0.7.51; the project owner reports Flycast does not exhibit it.
+The current release is **[v0.7.56](https://github.com/retro-trans/Seireiki-Rayblade/releases/tag/v0.7.56)**. It restores long-range attack animations that could disappear behind a black screen on Dreamcast hardware. The project owner confirmed the fix. The v0.7.51 album and battle UI fixes, Native **1× font** and earlier New Game and mission dialogue repairs are retained. See the [release notes](docs/releases/v0.7.56.md).
 
 **This is an unfinished translation.** There are 503 held/untranslated story rows, unsupported original text can show fallback marks, and one room tag remains unidentified. Full routes and extended sessions remain unverified. The long Chapter 6 save label can overlap its “In Battle” label, and [Stage 9 CG issue #5](https://github.com/retro-trans/Seireiki-Rayblade/issues/5) remains open. A version number is not a completion percentage.
 
 ### Apply
 
-This release uses **DCP**, with one patch for each supported input. Download the [current Retro Trans Tools for Windows](https://github.com/retro-trans/retro-trans-tools/releases/latest); Automatic DCP discovery requires **0.5.20 or later**.
+Refresh the catalog in [Retro Trans Tools for Windows](https://github.com/retro-trans/retro-trans-tools/releases/latest) and select **Automatic** → **Latest** with one of the inputs below. Automatic DCP discovery requires **0.5.20 or later**. This release was tested with 0.5.28.
 
-| Input | Patch |
+| Input | Manual patch |
 |---|---|
-| Original Japanese CUE/BIN | `Rayblade-English-v0.7.51.dcp` |
-| Public 0.7.50 English image | `Rayblade-English-v0.7.50-to-v0.7.51-upgrade.dcp` |
+| Original Japanese CUE/BIN | `Rayblade-English-v0.7.56.dcp` |
+| Public v0.7.51 English DCP-built GDI | `Rayblade-English-v0.7.51-to-v0.7.56-upgrade.dcp` |
 
-Refresh the catalog and choose **Automatic** for the supported original or verified 0.7.50 DCP-built GDI. Alternatively, select the image and matching patch in the **DCP** tab. Other 0.7.50 layouts must still match the expected game files and boot metadata.
+For manual installation, open the **DCP** tab and select the image and matching patch. Keep verification enabled. Both ZIP downloads contain their respective DCP, notes and notices.
 
-Choose **GDI** output and a new folder. Keep the rebuilt GDI and **all generated tracks** together. On GDEMU, replace the complete game folder. Cold-boot and load a normal VMU save; do not resume an old emulator save state.
+Choose **GDI** output and a new folder. Keep the rebuilt GDI and **all five generated tracks** together. On GDEMU, replace the complete game folder. Cold-boot and load a normal VMU save. Old emulator save states can restore earlier game code.
 
-The upgrade is **0.7.50 → 0.7.51**. Local 0.7.51 testers already have the same game files. Other releases and local diagnostics must use the full patch with original Japanese input. Keep input verification enabled. DCP rebuilds the disc layout and verifies all game files, boot code and original CD audio; raw output-track hashes need not match older images. No per-track xdelta operations are needed. The ZIP downloads include the same DCPs with installation instructions and notices.
+The upgrade is **0.7.51 → 0.7.56**. Testers who already have the local 0.7.56 clipping fix have the same game files. For other builds, use the full patch with your original Japanese disc.
 
 ### Sharper text
 
 The patch integrates the original **Skies of Arcadia USA Dreamcast Latin glyphs**, with variable spacing, consistent baselines and their four alpha levels. Every font texture stays at or below 1024 pixels per dimension. Map names use a 512×128 alpha atlas with native-scale lettering and a thin dark edge. Only the Native **1×** font is included; the HD bank and title-screen selector have been removed. The native main source cell is 12×24 pixels, with an 8×16 compact cell, rendered in a true 640×480 framebuffer. These changes are in the game assets; an emulator texture pack is not required.
 
-The earlier New Game/mission-dialogue repairs received a passing **Dreamcast/GDEMU/VGA** report. The newly reported hardware ranged-attack problem remains open, and 0.7.51 UI visual confirmation on hardware is pending. Flycast remains the emulator test target; full routes and other hardware/video setups are not certified. Fresh-boot the GDI and load an ordinary in-game memory-card save after updating; emulator save states can retain older executable and graphics data.
+The earlier New Game and mission dialogue repairs received a passing **Dreamcast/GDEMU/VGA** report. The ranged attack fix passed a separate hardware test. Individual weapon and counterattack results, visual checks of the 0.7.51 UI changes and full routes remain unconfirmed.
 
 ### VGA support and original movies
 
-**0.7.51** retains the retail VGA video changes from [Rolly (SEGA-SKY)'s patch v1.0](https://segasky.itch.io/seireiki-rayblade-vga-patch-for-sega-dreamcast), plus the VGA boot flag. Flycast cold-boot telemetry confirms 640×480 progressive VGA timing and a separate composite boot reaches the TV path. Earlier targeted Dreamcast/GDEMU/VGA checks passed; the hardware ranged-attack issue, NTSC/PAL and full non-VGA regression testing remain unresolved. Original region selection and translated disc artwork are retained. See [the integration record](docs/vga-support.json).
+**0.7.56** retains the retail VGA video changes from [Rolly (SEGA-SKY)'s patch v1.0](https://segasky.itch.io/seireiki-rayblade-vga-patch-for-sega-dreamcast), plus the VGA boot flag. Flycast cold-boot telemetry confirms 640×480 progressive VGA timing and a separate composite boot reaches the TV path. Earlier targeted Dreamcast/GDEMU/VGA checks passed. Comprehensive NTSC/PAL and non-VGA testing remains open. Original region selection and translated disc artwork are retained. See [the integration record](docs/vga-support.json).
 
 Both modified movies, `MOV055.SFD` (opening) and `MOV072.SFD` (demo), are restored byte-for-byte from the original Japanese disc. Added English subtitles, captions and movie title/UI edits are removed. Their original video, audio and timing are preserved without re-encoding. Movie drawing now fills a centered 640×384 area in the 640×480 framebuffer; English gameplay text and the font remain intact.
 

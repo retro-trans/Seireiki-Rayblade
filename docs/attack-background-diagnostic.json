@@ -1,0 +1,1284 @@
+{
+  "version": "0.7.53",
+  "baseline": "0.7.51",
+  "date": "2026-12-02",
+  "diagnostic": true,
+  "fix_claimed": false,
+  "source_executable_sha256": "8f9a660cc3f586df2c3b34a5989acaa35d69e43118537852521a27399a4a75e1",
+  "executable_sha256": "b4b3608bb566e004c01f4f9f53217776464063f6c57d3053f7fd7625b78d4bf2",
+  "edits": [
+    {
+      "file_offset": "0x10cba",
+      "address": "0x8c020cba",
+      "old": "00",
+      "new": "ff"
+    },
+    {
+      "file_offset": "0x10cbc",
+      "address": "0x8c020cbc",
+      "old": "00",
+      "new": "ff"
+    },
+    {
+      "file_offset": "0x10cbe",
+      "address": "0x8c020cbe",
+      "old": "00",
+      "new": "ff"
+    }
+  ],
+  "scope": "Only startup background colors passed to 0x8c0a76a2 change from zero to white. All other executable bytes and assets exact 0.7.51; 0.7.52 red fade not retained.",
+  "hardware_result": "White background visible in failed attack panes; movies/loading content remain visible. Ranged animations still absent. Diagnostic positive, repair not established.",
+  "published": false,
+  "native_validation": {
+    "version": "0.7.53",
+    "executable_sha256": "b4b3608bb566e004c01f4f9f53217776464063f6c57d3053f7fd7625b78d4bf2",
+    "cases": [
+      {
+        "width": 320.0,
+        "height": 240.0,
+        "stored_colors": [
+          "0xffffffff",
+          "0xffffffff",
+          "0xffffffff"
+        ],
+        "only_persistent_changes": [
+          "0x8c461c78",
+          "0x8c461c79",
+          "0x8c461c7a",
+          "0x8c461c7b",
+          "0x8c461c88",
+          "0x8c461c89",
+          "0x8c461c8a",
+          "0x8c461c8b",
+          "0x8c461c98",
+          "0x8c461c99",
+          "0x8c461c9a",
+          "0x8c461c9b"
+        ]
+      },
+      {
+        "width": 640.0,
+        "height": 480.0,
+        "stored_colors": [
+          "0xffffffff",
+          "0xffffffff",
+          "0xffffffff"
+        ],
+        "only_persistent_changes": [
+          "0x8c461c78",
+          "0x8c461c79",
+          "0x8c461c7a",
+          "0x8c461c7b",
+          "0x8c461c88",
+          "0x8c461c89",
+          "0x8c461c8a",
+          "0x8c461c8b",
+          "0x8c461c98",
+          "0x8c461c99",
+          "0x8c461c9a",
+          "0x8c461c9b"
+        ]
+      }
+    ],
+    "instructions": 864,
+    "result": "Actual startup arguments and SDK background setter change only three persistent ARGB words; geometry, SDK state and ABI retained.",
+    "limits": [
+      "Historical SDK RAM fixture, not GPU rasterization or a live hardware attack.",
+      "A black result without a visible white-background control remains inconclusive."
+    ]
+  },
+  "baseline_draw_state_audit": {
+    "executable_sha256": "8f9a660cc3f586df2c3b34a5989acaa35d69e43118537852521a27399a4a75e1",
+    "fixture": "work\\source\\issue-1\\animated-split-0722.ram",
+    "fixture_sha256": "57dceafbddfe5e3c6c3be6ddd50af085c2439029c0c32123d7ae47944b312564",
+    "cases": [
+      {
+        "kind": "polygon",
+        "blend": 0,
+        "priority": -339.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c0002",
+          "0xc8800000",
+          "0x208804ed"
+        ]
+      },
+      {
+        "kind": "polygon",
+        "blend": 0,
+        "priority": -170.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c0002",
+          "0xc8800000",
+          "0x208804ed"
+        ]
+      },
+      {
+        "kind": "polygon",
+        "blend": 0,
+        "priority": -9.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c0002",
+          "0xc8800000",
+          "0x208804ed"
+        ]
+      },
+      {
+        "kind": "polygon",
+        "blend": 1,
+        "priority": -339.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c0002",
+          "0xc8800000",
+          "0x949004ed"
+        ]
+      },
+      {
+        "kind": "polygon",
+        "blend": 1,
+        "priority": -170.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c0002",
+          "0xc8800000",
+          "0x949004ed"
+        ]
+      },
+      {
+        "kind": "polygon",
+        "blend": 1,
+        "priority": -9.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c0002",
+          "0xc8800000",
+          "0x949004ed"
+        ]
+      },
+      {
+        "kind": "colored strip",
+        "blend": 0,
+        "priority": -339.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c0002",
+          "0xc8800000",
+          "0x208804ed"
+        ]
+      },
+      {
+        "kind": "colored strip",
+        "blend": 0,
+        "priority": -170.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c0002",
+          "0xc8800000",
+          "0x208804ed"
+        ]
+      },
+      {
+        "kind": "colored strip",
+        "blend": 0,
+        "priority": -9.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c0002",
+          "0xc8800000",
+          "0x208804ed"
+        ]
+      },
+      {
+        "kind": "colored strip",
+        "blend": 1,
+        "priority": -339.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c0002",
+          "0xc8800000",
+          "0x949004ed"
+        ]
+      },
+      {
+        "kind": "colored strip",
+        "blend": 1,
+        "priority": -170.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c0002",
+          "0xc8800000",
+          "0x949004ed"
+        ]
+      },
+      {
+        "kind": "colored strip",
+        "blend": 1,
+        "priority": -9.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c0002",
+          "0xc8800000",
+          "0x949004ed"
+        ]
+      },
+      {
+        "kind": "textured strip",
+        "blend": 0,
+        "priority": -339.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c000a",
+          "0xc8800000",
+          "0x208804e4"
+        ]
+      },
+      {
+        "kind": "textured strip",
+        "blend": 0,
+        "priority": -170.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c000a",
+          "0xc8800000",
+          "0x208804e4"
+        ]
+      },
+      {
+        "kind": "textured strip",
+        "blend": 0,
+        "priority": -9.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x808c000a",
+          "0xc8800000",
+          "0x208804e4"
+        ]
+      },
+      {
+        "kind": "textured strip",
+        "blend": 1,
+        "priority": -339.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c000a",
+          "0xc8800000",
+          "0x949004e4"
+        ]
+      },
+      {
+        "kind": "textured strip",
+        "blend": 1,
+        "priority": -170.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c000a",
+          "0xc8800000",
+          "0x949004e4"
+        ]
+      },
+      {
+        "kind": "textured strip",
+        "blend": 1,
+        "priority": -9.0,
+        "packets": 5,
+        "vertices": 4,
+        "header": [
+          "0x828c000a",
+          "0xc8800000",
+          "0x949004e4"
+        ]
+      }
+    ],
+    "instructions": 15816,
+    "result": "Actual SDK state save/restore, header encoding, queue allocation and vertex emission match original except doubled XY.",
+    "limits": [
+      "Historical emulator RAM supplies SDK state, not the failing hardware state.",
+      "No GPU rasterization, cache timing, texture residency or full attack sequence simulated.",
+      "Does not prove a hardware fix or exclude an attack-specific overlay."
+    ]
+  },
+  "baseline_clip_command_audit": {
+    "fixture": "work/source/issue-1/animated-split-0722.ram",
+    "fixture_sha256": "57dceafbddfe5e3c6c3be6ddd50af085c2439029c0c32123d7ae47944b312564",
+    "executable_sha256": "8f9a660cc3f586df2c3b34a5989acaa35d69e43118537852521a27399a4a75e1",
+    "cases": [
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            6
+          ],
+          [
+            0,
+            0,
+            9,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          319.0,
+          223.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            13
+          ],
+          [
+            0,
+            0,
+            19,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          639.0,
+          447.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            6
+          ],
+          [
+            0,
+            0,
+            9,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          319.0,
+          223.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            13
+          ],
+          [
+            0,
+            0,
+            19,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          639.0,
+          447.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          4.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            6
+          ],
+          [
+            0,
+            0,
+            4,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          159.0,
+          223.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          4.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            13
+          ],
+          [
+            0,
+            0,
+            9,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          319.0,
+          447.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          4.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            6
+          ],
+          [
+            0,
+            0,
+            4,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          159.0,
+          223.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          4.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            13
+          ],
+          [
+            0,
+            0,
+            9,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          319.0,
+          447.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          5.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            9,
+            6
+          ],
+          [
+            5,
+            0,
+            9,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          160.0,
+          0.0,
+          319.0,
+          223.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          5.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            19,
+            13
+          ],
+          [
+            10,
+            0,
+            19,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          320.0,
+          0.0,
+          639.0,
+          447.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          5.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            9,
+            6
+          ],
+          [
+            5,
+            0,
+            9,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          160.0,
+          0.0,
+          319.0,
+          223.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          5.0,
+          0.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            19,
+            13
+          ],
+          [
+            10,
+            0,
+            19,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          320.0,
+          0.0,
+          639.0,
+          447.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          3.0
+        ],
+        "previous_mode": 0,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            3
+          ],
+          [
+            0,
+            0,
+            9,
+            3
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          319.0,
+          127.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          3.0
+        ],
+        "previous_mode": 0,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            7
+          ],
+          [
+            0,
+            0,
+            19,
+            7
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          639.0,
+          255.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          3.0
+        ],
+        "previous_mode": 2,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            3
+          ],
+          [
+            0,
+            0,
+            9,
+            3
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          319.0,
+          127.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          0.0,
+          0.0,
+          9.0,
+          3.0
+        ],
+        "previous_mode": 2,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            7
+          ],
+          [
+            0,
+            0,
+            19,
+            7
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          0.0,
+          639.0,
+          255.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          0.0,
+          4.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            9,
+            6
+          ],
+          [
+            0,
+            4,
+            9,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          128.0,
+          319.0,
+          223.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          4.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 0,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            19,
+            13
+          ],
+          [
+            0,
+            8,
+            19,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          256.0,
+          639.0,
+          447.0
+        ],
+        "packets": 14
+      },
+      {
+        "source": [
+          0.0,
+          4.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 1,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            9,
+            6
+          ],
+          [
+            0,
+            4,
+            9,
+            6
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          128.0,
+          319.0,
+          223.0
+        ],
+        "packets": 20
+      },
+      {
+        "source": [
+          0.0,
+          4.0,
+          9.0,
+          6.0
+        ],
+        "previous_mode": 2,
+        "scale": 2,
+        "clip_commands": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            19,
+            13
+          ],
+          [
+            0,
+            8,
+            19,
+            13
+          ]
+        ],
+        "pixel_bounds": [
+          0.0,
+          256.0,
+          639.0,
+          447.0
+        ],
+        "packets": 20
+      }
+    ],
+    "instructions": 31550,
+    "result": "Original and doubled inclusive clipping bounds reach actual SDK command packets; input and ABI preserved.",
+    "limits": [
+      "Historical emulator SDK state; enabled opaque and translucent lists only.",
+      "No GPU rasterization, hardware cache timing, failing hardware state or full attack execution."
+    ]
+  },
+  "DCP": {
+    "version": "0.7.53",
+    "asset": "work/output/dcp-0.7.53-diagnostic/Rayblade-English-v0.7.53-BACKGROUND-DIAGNOSTIC.dcp",
+    "bytes": 4622267,
+    "sha256": "d08217c185d8d2ce0e562a4d1fd7178a7262b70d73c79cbdcf4e6d856c2263e1",
+    "metadata": {
+      "retro_trans_dcp": 1,
+      "game_id": "seireiki-rayblade",
+      "source_version": "original",
+      "version": "0.7.53",
+      "diagnostic": true,
+      "baseline": "0.7.51",
+      "game_files": 140,
+      "font": "Native Skies 1x only",
+      "source_tree_sha256": "81addd42981923ba95636d06e912598b61f275069082cef62938add7d0416db3",
+      "target_tree_sha256": "edaec3e2397447a93198fc225dabc78ed6aede90b5be39e1b39933217e0690c2",
+      "bootsector_invariant_sha256": "05aadce6ab93f677cb121cbb1c7135d34ef516848976e66d4fdad81597148853",
+      "investigation": "White background-clear tag; not a repair; hardware result pending"
+    },
+    "published": false,
+    "validation": "All 140 files, boot invariants and audio verified after DCP application"
+  },
+  "live_validation": {
+    "status": "Hardware diagnostic response confirmed by tester; agent emulator visual validation not established",
+    "isolated_profile": "work/output/0.7.53/flycast-smoke",
+    "observed": "CLI-launched isolated process did not expose a targetable window or write the Lua telemetry file. It was stopped. A subsequent app-launch request resolved to the installed emulator instead; no game input or test was performed there and that newly launched process was stopped.",
+    "hardware_result": "White attack panes, with dark blue bands/divider retained; positive diagnostic color response confirmed. Animation remains missing.",
+    "fix_claimed": false
+  },
+  "interpretation": {
+    "white_attack_area": "Background clear is exposed; does not distinguish missing submission, clipping, depth rejection or transparency.",
+    "black_with_white_control": "Another drawing layer supplies black in that area; background clear alone is not its source.",
+    "black_without_control": "Inconclusive; retain full cold-boot/attack video and verify image identity."
+  },
+  "reproduction": [
+    "Apply full DCP to original Japanese disc with Retro Trans Tools.",
+    "Cold boot; normal VMU save, not emulator save state.",
+    "Record Clovis / Wired Break Arm or Ai / Zein Rifle with Cut-In ALL, enemy counter and map return.",
+    "Check a normal uncovered background for white diagnostic control; inspect central attack area separately from blue bars.",
+    "Regression-check New Game, mission dialogue, melee and damage/portrait overlays."
+  ],
+  "last_updated": "2026-12-05",
+  "hardware_follow_up": {
+    "date": "2026-12-05",
+    "source": "Project owner relaying hardware tester follow-up with two screenshots",
+    "version": "0.7.53",
+    "version_basis": "Reply to the supplied 0.7.53 background diagnostic; no version shown in screenshots",
+    "text": "The colors during the scene are white. This also affects other screens\u2014for example, the \"NOW LOADING\" screen or movie play etc. and is white as well",
+    "observed_in_images": [
+      "Two white central battle panes",
+      "Dark blue outer bands and thin central divider remain visible",
+      "No attack scene or animation content visible in the supplied stills"
+    ],
+    "reported_control": "Loading and movie screens also show white; confirms diagnostic color response beyond the attack scene",
+    "movie_content_status": "Confirmed visible; only ranged-attack animation content missing",
+    "interpretation": "The attack panes respond to the background-clear color. The background is exposed at those pixels; an unchanged opaque black foreground rectangle is not a sufficient explanation. Does not distinguish absent draw submission, clipping, depth rejection, transparent output, resource failure or incorrect background depth.",
+    "fix_confirmed": false,
+    "images": [
+      {
+        "file": "work/ui/ranged-attack-investigation/0.7.53-hardware-20261205/reported-1.png",
+        "sha256": "fdc442d2152b3a92ea4c568f0ce0f7e4b703456ab1c5cc26ff6399185eb2e7bb"
+      },
+      {
+        "file": "work/ui/ranged-attack-investigation/0.7.53-hardware-20261205/reported-2.png",
+        "sha256": "fdc442d2152b3a92ea4c568f0ce0f7e4b703456ab1c5cc26ff6399185eb2e7bb"
+      }
+    ],
+    "unique_image_count": 1,
+    "image_note": "Both supplied PNG attachments are byte-identical; treat as one unique still, not two independent observations.",
+    "content_clarification": {
+      "date": "2026-12-05",
+      "source": "Project owner relaying tester clarification",
+      "text": "All elements are displayed. Only the animations during ranged attacks are not visible. Despite the white bars, the videos, loading screen, etc., are visible.",
+      "movie_picture_visible": true,
+      "loading_content_visible": true,
+      "failure_scope": "Ranged-attack animations only, according to tester",
+      "interpretation": "White exposed backgrounds/bars are the intended 0.7.53 diagnostic effect. No missing-movie regression reported. Continue with attack-specific rendering investigation."
+    }
+  },
+  "depth_review": {
+    "date": "2026-12-05",
+    "background_depth_literal_file_offset": "0x9775c",
+    "values": {
+      "original": 9.999999747378752e-06,
+      "0.7.51": 9.999999747378752e-06,
+      "0.7.53": 9.999999747378752e-06
+    },
+    "background_setter_span": "0x976a2..0x97710",
+    "setter_bytes_identical_to_original": true,
+    "interpretation": "The stored depth constant and background setter code were not changed by the translation or diagnostic. This rules out an edit to that constant, not runtime depth interactions or other rendering failures."
+  }
+}

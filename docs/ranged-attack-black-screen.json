@@ -1,6 +1,6 @@
 {
   "date": "2026-11-27",
-  "status": "Open: hardware-specific ranged-attack failure reported; Flycast passes per project owner; cause and fix unconfirmed",
+  "status": "Fixed in 0.7.56. The project owner confirmed the hardware test passed on 2026-12-20.",
   "report": {
     "source": "Project owner's follow-up to screenshot 3",
     "text": "A black screen always occurs during long-range attacks (all), regardless of whether the character is controlled by the player or the CPU. There is no animation whatsoever.",
@@ -9,11 +9,11 @@
       "player",
       "CPU"
     ],
-    "reported_build": null,
+    "reported_build": "0.7.50",
     "reported_platform": "Physical Dreamcast hardware",
     "unknowns": [
-      "Exact build used for the hardware/Flycast comparison",
-      "Whether combat returns normally after the invisible sequence"
+      "Exact hardware/loader/video configuration and image identity",
+      "Matched hardware/Flycast test setup"
     ],
     "screenshot": "work/ui/0.7.51/reported-3.png",
     "interpretation": "Investigate missing attack scene/animation first. Damage 77 placement cannot be judged from a missing scene alone. Do not classify this as the old New Game/mission-dialogue entry hang without evidence.",
@@ -22,7 +22,8 @@
       "source": "Project owner",
       "text": "I checked and it seems it only happen on hardware, on flycast I also don't get this bug",
       "interpretation": "Treat the failure as hardware-specific based on the report; emulator success does not validate a hardware repair. Exact emulator version, image identity and matched attack sequence were not restated."
-    }
+    },
+    "build_confirmation_date": "2026-11-28"
   },
   "local_investigation": {
     "candidate_inspected": "0.7.51",
@@ -88,16 +89,180 @@
         "Lifetime of temporary render buffers and interaction with text/cut-in rendering"
       ],
       "limitation": "No hardware trace or failing-path allocation result yet. Do not change multiple shared rendering paths or claim a fix based on Flycast alone."
+    },
+    "fade_diagnostic": {
+      "version": "0.7.52",
+      "record": "docs/attack-fade-diagnostic.json",
+      "status": "Tested: attack scene stays black; normal red-fade control unconfirmed; no fix",
+      "purpose": "Distinguish shared screen fade from other sources of the black attack rectangle",
+      "native_draw_audit": "tools/audit_attack_draw_state.py",
+      "native_audit_limits": "Historical emulator SDK state; no GPU rasterization or full attack replay",
+      "package": "work/output/dcp-0.7.52-diagnostic/Rayblade-English-v0.7.52-FADE-DIAGNOSTIC.dcp",
+      "sha256": "c7d34dcce2b0860fe7e9daa840461548f7a7905032e1544c2d83027cb5f96a7a"
+    },
+    "clip_command_audit": {
+      "date": "2026-12-02",
+      "tool": "tools/audit_attack_clip_commands.py",
+      "report": "work/ui/ranged-attack-investigation/clip-command-audit.json",
+      "cases": 20,
+      "instructions": 31550,
+      "result": "Inclusive doubled bounds reach actual SDK command packets, including aligned memory copy and store queue PREF. No clipping defect found within fixture scope.",
+      "limits": "Historical emulator state with opaque/translucent lists. No GPU, cache timing or failing hardware-state simulation."
+    },
+    "background_diagnostic": {
+      "version": "0.7.53",
+      "baseline": "0.7.51",
+      "record": "docs/attack-background-diagnostic.json",
+      "status": "Hardware color response confirmed: attack panes and other reported screens are white; not an animation fix",
+      "purpose": "Identify whether central black attack area is exposed background clear or another drawing layer",
+      "package": "work/output/dcp-0.7.53-diagnostic/Rayblade-English-v0.7.53-BACKGROUND-DIAGNOSTIC.dcp",
+      "sha256": "d08217c185d8d2ce0e562a4d1fd7178a7262b70d73c79cbdcf4e6d856c2263e1"
+    },
+    "background_depth_review": {
+      "date": "2026-12-05",
+      "background_depth_literal_file_offset": "0x9775c",
+      "values": {
+        "original": 9.999999747378752e-06,
+        "0.7.51": 9.999999747378752e-06,
+        "0.7.53": 9.999999747378752e-06
+      },
+      "background_setter_span": "0x976a2..0x97710",
+      "setter_bytes_identical_to_original": true,
+      "interpretation": "The stored depth constant and background setter code were not changed by the translation or diagnostic. This rules out an edit to that constant, not runtime depth interactions or other rendering failures."
     }
   },
   "next_validation": [
-    "Use a repeatable player/CPU ranged-attack sequence on the affected hardware and record the exact build/image identity.",
-    "Keep Flycast as the passing control; compare against the original Japanese game on the same hardware where available.",
-    "Audit the ranged path for concrete alignment, memory-capacity, cache/transfer and buffer-lifetime defects; separate proven defects from hypotheses.",
-    "Prepare a narrowly scoped diagnostic only when its changed behavior and expected hardware result are explicit. A Flycast pass alone cannot establish the fix.",
-    "Require hardware retests of ranged attacks from both sides, melee, cut-ins/damage, New Game and mission dialogues before declaring the failure fixed."
+    "Broader playtesting can check other hardware configurations, weapons, counters, melee, cut-ins and long sessions. Individual regression results were not itemized in the passing report."
   ],
-  "new_build_created": false,
-  "fix_claimed": false,
-  "release_published": false
+  "new_build_created": true,
+  "fix_claimed": true,
+  "release_published": false,
+  "video_follow_up": {
+    "review_date": "2026-11-28",
+    "record": "docs/ranged-attack-video-0750.json",
+    "combat_returns_normally": true,
+    "observed_exchange_count": 2,
+    "observed_missing_attack_phases": 4,
+    "visible_during_failure": [
+      "battle frame/bands",
+      "portraits",
+      "dialogue",
+      "damage numbers"
+    ],
+    "scope": "Clovis Wired Break Arm / Presion Gun counter and Ai Zein Rifle / Garm Missile counter; Cut-In ALL."
+  },
+  "last_updated": "2026-12-20",
+  "hardware_follow_up_0752": {
+    "date": "2026-12-01",
+    "source": "Project owner relaying tester result",
+    "reported_build": "0.7.52",
+    "text": "0.7.52 tested - The same problem with long rage attacks animaton. Stay black.",
+    "attack_scene": "Remains black; ranged-attack animation failure persists",
+    "normal_fades_turned_red": null,
+    "interpretation": "The diagnostic did not visibly tint the reported attack scene. The normal red-fade control has not been reported, so this does not yet exclude the shared fade or establish another root cause.",
+    "pending_question": "Did any normal screen transitions or fades turn red in the tested 0.7.52 image?",
+    "fix_confirmed": false,
+    "clarification": {
+      "date": "2026-12-02",
+      "source": "Project owner relaying tester clarification",
+      "text": "The bar does not change color at all; it looks exactly the same as in the video. There are no differences. A black screen during the animation, with dark blue bars at the top and bottom - no noise or anything of the sort.",
+      "animation_area": "Uniform black, unchanged from the supplied video",
+      "top_and_bottom_bands": "Dark blue, unchanged",
+      "visible_noise_or_corruption": "None reported",
+      "normal_transition_control": "Not specifically described; do not infer that normal fades were checked",
+      "conclusion": "No visible diagnostic color response in the attack area. The shared fade has not been positively identified as the source. This alone neither excludes it nor establishes clipping, missing geometry, texture allocation or another overlay as the cause."
+    }
+  },
+  "hardware_follow_up_0753": {
+    "date": "2026-12-05",
+    "source": "Project owner relaying hardware tester follow-up with two screenshots",
+    "version": "0.7.53",
+    "version_basis": "Reply to the supplied 0.7.53 background diagnostic; no version shown in screenshots",
+    "text": "The colors during the scene are white. This also affects other screens\u2014for example, the \"NOW LOADING\" screen or movie play etc. and is white as well",
+    "observed_in_images": [
+      "Two white central battle panes",
+      "Dark blue outer bands and thin central divider remain visible",
+      "No attack scene or animation content visible in the supplied stills"
+    ],
+    "reported_control": "Loading and movie screens also show white; confirms diagnostic color response beyond the attack scene",
+    "movie_content_status": "Confirmed visible; only ranged-attack animation content missing",
+    "interpretation": "The attack panes respond to the background-clear color. The background is exposed at those pixels; an unchanged opaque black foreground rectangle is not a sufficient explanation. Does not distinguish absent draw submission, clipping, depth rejection, transparent output, resource failure or incorrect background depth.",
+    "fix_confirmed": false,
+    "images": [
+      {
+        "file": "work/ui/ranged-attack-investigation/0.7.53-hardware-20261205/reported-1.png",
+        "sha256": "fdc442d2152b3a92ea4c568f0ce0f7e4b703456ab1c5cc26ff6399185eb2e7bb"
+      },
+      {
+        "file": "work/ui/ranged-attack-investigation/0.7.53-hardware-20261205/reported-2.png",
+        "sha256": "fdc442d2152b3a92ea4c568f0ce0f7e4b703456ab1c5cc26ff6399185eb2e7bb"
+      }
+    ],
+    "unique_image_count": 1,
+    "image_note": "Both supplied PNG attachments are byte-identical; treat as one unique still, not two independent observations.",
+    "content_clarification": {
+      "date": "2026-12-05",
+      "source": "Project owner relaying tester clarification",
+      "text": "All elements are displayed. Only the animations during ranged attacks are not visible. Despite the white bars, the videos, loading screen, etc., are visible.",
+      "movie_picture_visible": true,
+      "loading_content_visible": true,
+      "failure_scope": "Ranged-attack animations only, according to tester",
+      "interpretation": "White exposed backgrounds/bars are the intended 0.7.53 diagnostic effect. No missing-movie regression reported. Continue with attack-specific rendering investigation."
+    }
+  },
+  "renderer_replay_20261205": {
+    "tool": "tools/audit_attack_renderer.py",
+    "fixture": "work/source/issue-1/animated-split-0722.ram",
+    "entry": "0x8c024ce2",
+    "observed_draws": 27,
+    "packets": 135,
+    "finding": "Original and 0.7.51 renderer packet output matches except doubled XY, with already loaded emulator resources.",
+    "texture_observation": "Captured textured headers use PAL4 with palette bank bits; not an out-of-range VRAM address. SDK palette format/upload code inspected without finding an edit in that code.",
+    "limits": "No asset-loading replay, GPU rasterization, hardware cache/transfer state or failing hardware capture. No palette defect established."
+  },
+  "hardware_follow_up_0755": {
+    "date": "2026-12-17",
+    "version": "0.7.55",
+    "version_basis": "Active per-dispatch diagnostic, inferred from reported colors",
+    "record": "docs/attack-path-diagnostic.json",
+    "platform": "Physical Dreamcast",
+    "attack_and_counter": ["red", "green", "green", "red"],
+    "approx_seconds_per_phase": 2,
+    "controls": "Red background on NOW LOADING and red bars in cutscenes",
+    "interpretation": "Both sequences reach a textured call. Successful rasterization remains unverified."
+  },
+  "hardware_follow_up_0756": {
+    "version": "0.7.56",
+    "record": "docs/attack-clip-bounds.json",
+    "baseline": "0.7.51",
+    "DCP": "work/output/dcp-0.7.56-diagnostic/Rayblade-English-v0.7.56-CLIP-BOUNDS-DIAGNOSTIC.dcp",
+    "package_validation": "Applied to the original Japanese disc. All 140 files, boot invariants and audio verified.",
+    "coverage": "In each split capture all 30 polygon headers have Group En set and User Clip 2 (inside). The active maximum row changes from 17 to 14. Hardware behavior outside the documented range is unknown.",
+    "purpose": "Cap mode 2 inclusive maxima to the 20 by 15 tile viewport. Split-screen dispatcher replays produced row 17 for both panes. The documented maximum is 14.",
+    "hardware_result": "Project owner confirmed success on 2026-12-20. The clip bounds fix is the only game change from 0.7.51.",
+    "fix_claimed": true,
+    "release_published": false
+  },
+  "frame_path_audit_20261210": {
+    "tool": "tools/audit_attack_frame_paths.py",
+    "report": "work/ui/ranged-attack-investigation/frame-paths-20261210.json",
+    "entry": "0x8c022cd8",
+    "coverage": "Five historical RAM fixtures on 0.7.51 and one matching 0.7.54 comparison; execute the real SDK sprite routine previously bypassed by the recorder.",
+    "finding": "In the matching fixture, 0.7.54 replaces 27 raw textured draws with colored draws while three sprite calls remain on a separate textured path. Both executions emit 548 store-queue packets, including copies and clip commands.",
+    "limits": "Historical snapshot filenames do not verify attack phase. This is a broader dispatcher replay, not a complete frame, GPU simulation, resource-loading replay or failing hardware trace. Separate sprite coverage does not establish the cause.",
+    "live_capture_attempt": "Isolated Flycast with a copied Stage 6 VMU reached opening movie/title; read-only runtime inspection confirmed the 0.7.51 kernel, font and names. Automated keyboard input did not establish gameplay. No attack-phase capture obtained; isolated process closed and main profile untouched.",
+    "next_evidence": "Use the 0.7.55 per-dispatch path diagnostic on the affected hardware. A verified emulator attack capture remains an optional passing comparison, not a request to reproduce the hardware failure in Flycast.",
+    "payload_changed": false,
+    "fix_confirmed": false
+  },
+  "hardware_follow_up_0754": {
+    "date": "2026-12-10",
+    "version": "0.7.54",
+    "source": "Project owner relaying hardware tester",
+    "text": "Magenta shapes appear when target is selected. Long range attacks animation still black.",
+    "target_selection": "Magenta shapes visible",
+    "ranged_attack_animation": "Still black",
+    "interpretation": "The probe is active and visible during target selection only. This does not establish visible geometry in the failing attack phase and does not isolate a texture or palette defect.",
+    "fix_confirmed": false
+  }
 }

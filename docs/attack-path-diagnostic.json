@@ -1,0 +1,247 @@
+{
+  "version": "0.7.55",
+  "baseline": "0.7.51",
+  "date": "2026-12-10",
+  "diagnostic": true,
+  "fix_claimed": false,
+  "source_executable_sha256": "8f9a660cc3f586df2c3b34a5989acaa35d69e43118537852521a27399a4a75e1",
+  "executable_sha256": "88f1317befe46d4f5fb39b328af181546a1aff57fa7eb2d849935f3c075a6d38",
+  "changed_bytes": 88,
+  "probes": [
+    {
+      "label": "dispatcher",
+      "entry": "0x8c07b918",
+      "bytes": 28,
+      "color": "0xffff0000",
+      "callee": "0x8c022cd8",
+      "literal_offsets": [
+        "0x10240"
+      ]
+    },
+    {
+      "label": "raw_renderer",
+      "entry": "0x8c07abb8",
+      "bytes": 28,
+      "color": "0xff0000ff",
+      "callee": "0x8c024ce2",
+      "literal_offsets": [
+        "0x12e64"
+      ]
+    },
+    {
+      "label": "textured_call",
+      "entry": "0x8c0bc3c0",
+      "bytes": 28,
+      "color": "0xff00ff00",
+      "callee": "0x8c07b9a0",
+      "literal_offsets": [
+        "0x16a98",
+        "0x174b4"
+      ]
+    }
+  ],
+  "padding_provenance": {
+    "0x6b918": "Unused tail after graphics-reservation helper, before grid adapter.",
+    "0x6abb8": "Skipped text-header padding; append-mode BRA and its delay slot retained.",
+    "0xac3c0": "Unreachable padding after complete movie-edge routine and its literal pool."
+  },
+  "scope": "Three padding-resident tail wrappers and four call literals. Only three background ARGB words change at runtime. Every asset and all original drawing routines remain exact 0.7.51.",
+  "hardware_result": "Red, green, green, red during both ranged attacks and counters. Red loading background and cutscene bars.",
+  "hardware_follow_up": {
+    "date": "2026-12-17",
+    "platform": "Physical Dreamcast",
+    "build_attribution": "Inferred from the active per-dispatch color diagnostic",
+    "reported_interval_seconds_approx": 2,
+    "interpretation": "Green confirms a textured-strip call during both sequences. It does not establish that the GPU displayed geometry. Red on loading and cutscene bars is expected for this probe.",
+    "next_test": "0.7.56 with normal colors and bounded SDK user clips"
+  },
+  "published": false,
+  "native_validation": {
+    "version": "0.7.55",
+    "executable_sha256": "88f1317befe46d4f5fb39b328af181546a1aff57fa7eb2d849935f3c075a6d38",
+    "wrappers": [
+      {
+        "label": "dispatcher",
+        "instructions": 7,
+        "callee": "0x8c022cd8",
+        "color": "0xffff0000"
+      },
+      {
+        "label": "raw_renderer",
+        "instructions": 7,
+        "callee": "0x8c024ce2",
+        "color": "0xff0000ff"
+      },
+      {
+        "label": "textured_call",
+        "instructions": 7,
+        "callee": "0x8c07b9a0",
+        "color": "0xff00ff00"
+      }
+    ],
+    "cases": [
+      {
+        "fixture": "animated-split-0722",
+        "flags": null,
+        "renderer_entries": 1,
+        "textured_draws": 27,
+        "sprite_draws": 3,
+        "packets": 548,
+        "color": "0xff00ff00",
+        "instructions": 213207,
+        "baseline_instructions": 213004
+      },
+      {
+        "fixture": "animated-split-0722",
+        "flags": 0,
+        "renderer_entries": 0,
+        "textured_draws": 0,
+        "sprite_draws": 3,
+        "packets": 15,
+        "color": "0xffff0000",
+        "instructions": 32977,
+        "baseline_instructions": 32970
+      },
+      {
+        "fixture": "split-final-0723",
+        "flags": null,
+        "renderer_entries": 1,
+        "textured_draws": 27,
+        "sprite_draws": 3,
+        "packets": 548,
+        "color": "0xff00ff00",
+        "instructions": 213277,
+        "baseline_instructions": 213074
+      },
+      {
+        "fixture": "split-final-0723",
+        "flags": 0,
+        "renderer_entries": 0,
+        "textured_draws": 0,
+        "sprite_draws": 3,
+        "packets": 15,
+        "color": "0xffff0000",
+        "instructions": 32977,
+        "baseline_instructions": 32970
+      },
+      {
+        "fixture": "battle-split-0722",
+        "flags": null,
+        "renderer_entries": 0,
+        "textured_draws": 0,
+        "sprite_draws": 40,
+        "packets": 200,
+        "color": "0xffff0000",
+        "instructions": 103689,
+        "baseline_instructions": 103682
+      },
+      {
+        "fixture": "battle-split-0722",
+        "flags": 0,
+        "renderer_entries": 0,
+        "textured_draws": 0,
+        "sprite_draws": 40,
+        "packets": 200,
+        "color": "0xffff0000",
+        "instructions": 103689,
+        "baseline_instructions": 103682
+      },
+      {
+        "fixture": "forecast-0723",
+        "flags": null,
+        "renderer_entries": 0,
+        "textured_draws": 0,
+        "sprite_draws": 40,
+        "packets": 200,
+        "color": "0xffff0000",
+        "instructions": 103679,
+        "baseline_instructions": 103672
+      },
+      {
+        "fixture": "forecast-0723",
+        "flags": 0,
+        "renderer_entries": 0,
+        "textured_draws": 0,
+        "sprite_draws": 40,
+        "packets": 200,
+        "color": "0xffff0000",
+        "instructions": 103679,
+        "baseline_instructions": 103672
+      },
+      {
+        "fixture": "after-combat-0723",
+        "flags": null,
+        "renderer_entries": 1,
+        "textured_draws": 2,
+        "sprite_draws": 3,
+        "packets": 25,
+        "color": "0xff00ff00",
+        "instructions": 73138,
+        "baseline_instructions": 73110
+      },
+      {
+        "fixture": "after-combat-0723",
+        "flags": 0,
+        "renderer_entries": 0,
+        "textured_draws": 0,
+        "sprite_draws": 3,
+        "packets": 15,
+        "color": "0xffff0000",
+        "instructions": 32977,
+        "baseline_instructions": 32970
+      },
+      {
+        "fixture": "animated-split-0722 with 272 descriptor active bits cleared",
+        "renderer_entries": 1,
+        "textured_draws": 0,
+        "sprite_draws": 3,
+        "packets": 413,
+        "color": "0xff0000ff",
+        "instructions": 106943,
+        "baseline_instructions": 106929
+      }
+    ],
+    "background_upload": [
+      {
+        "color": "0xffff0000",
+        "instructions": 240
+      },
+      {
+        "color": "0xff0000ff",
+        "instructions": 240
+      },
+      {
+        "color": "0xff00ff00",
+        "instructions": 240
+      }
+    ],
+    "result": "All replayed geometry packets, raw calls and sprite calls match 0.7.51 exactly. Wrappers write only three ARGB words; arguments, FPU, stack and PR preserved. SDK copy loop transfers all three colors.",
+    "limits": [
+      "Historical emulator RAM fixtures do not establish exact attack phase.",
+      "No resource-loading, GPU, full-frame timing or physical hardware replay.",
+      "Only the raw renderer and its two textured call sites are instrumented; other paths remain uncounted."
+    ]
+  },
+  "DCP": {
+    "version": "0.7.55",
+    "asset": "work/output/dcp-0.7.55-diagnostic/Rayblade-English-v0.7.55-PATH-DIAGNOSTIC.dcp",
+    "bytes": 4622322,
+    "sha256": "e75c1c955d5860841e098ede4990b29c1f4b60f89adf0b3e3b9adf26fa434558",
+    "metadata": {
+      "retro_trans_dcp": 1,
+      "game_id": "seireiki-rayblade",
+      "source_version": "original",
+      "version": "0.7.55",
+      "diagnostic": true,
+      "baseline": "0.7.51",
+      "game_files": 140,
+      "font": "Native Skies 1x only",
+      "source_tree_sha256": "81addd42981923ba95636d06e912598b61f275069082cef62938add7d0416db3",
+      "target_tree_sha256": "fb8104ba43c8bc128016034659270aff786b9619cacb0c09902713a236551049",
+      "bootsector_invariant_sha256": "05aadce6ab93f677cb121cbb1c7135d34ef516848976e66d4fdad81597148853",
+      "investigation": "Per-dispatch background color identifies raw renderer/call activity; not a repair"
+    },
+    "published": false,
+    "validation": "All 140 files, boot invariants and audio verified after DCP application"
+  }
+}
