@@ -1,0 +1,137 @@
+{
+  "version": "0.7.56",
+  "publication_date": "2026-12-20",
+  "published": "2026-12-20T11:32:15Z",
+  "release_url": "https://github.com/retro-trans/Seireiki-Rayblade/releases/tag/v0.7.56",
+  "release_source_commit": "149ba777d6f9d733fe6ac03ee510a9480cb34369",
+  "format": "DCP",
+  "assets": [
+    {
+      "name": "DCP-AUTOMATIC.json",
+      "bytes": 5147,
+      "sha256": "26f5ffa4c583f946a6a54c1ab74c9cb4742189231a36cc74f99afd61a55a0bce"
+    },
+    {
+      "name": "Rayblade-English-v0.7.51-to-v0.7.56-upgrade-DCP.zip",
+      "bytes": 19962,
+      "sha256": "748b8778a448158f16a0dc56d32503a3d297cfc382343fbe2d8b70f68f42b36e"
+    },
+    {
+      "name": "Rayblade-English-v0.7.51-to-v0.7.56-upgrade.dcp",
+      "bytes": 14626,
+      "sha256": "ce7863825f9e7a5d2d33b1f0ad2bca3c8472d3faadc7ec605e8e8efb753e974c"
+    },
+    {
+      "name": "Rayblade-English-v0.7.56-DCP.zip",
+      "bytes": 4629108,
+      "sha256": "63ee20ab0eca7b7132f4495787a16ccb91b7a882bcc8644e2e307a776a1cd85e"
+    },
+    {
+      "name": "Rayblade-English-v0.7.56.dcp",
+      "bytes": 4622779,
+      "sha256": "567e6a1b6e0611d23d9acf7853d4ddc56fbf7fb34c29f04f3f6985f4138d5441"
+    },
+    {
+      "name": "README-v0.7.56.txt",
+      "bytes": 833,
+      "sha256": "a5a191acc4faab4fee2e42f89711cfe5c54bae0f46537ceaefe02676e1c404d8"
+    },
+    {
+      "name": "RELEASE-NOTES-v0.7.56.md",
+      "bytes": 3921,
+      "sha256": "2a9677760a17a151f5122e2528277b7362795c44df4098b4d8022e73b58bef2c"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 868,
+      "sha256": "0ad1f8d3b2b2f5cc57261cc6e45bfbf2f95b173db8f4ed5cad8425918ec74044"
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 6048,
+      "sha256": "a371da0b17e05e54ec5fa9fc0ae36424d0576242279e78b389e3717a38544f3a"
+    },
+    {
+      "name": "VALIDATION.json",
+      "bytes": 2699,
+      "sha256": "a3e254455ae92ec7bbbf0a2ba33149a5eee4f8e0157cc19ef1734a05b1fb7c32"
+    }
+  ],
+  "uploaded_assets": "All ten GitHub digests and downloaded files matched the sealed assets.",
+  "upgrade_from_last_public_release": "0.7.51",
+  "last_public_verified_on": "2026-12-20",
+  "payloads": "Exact 0.7.56 clipping test game files. Only 1ST_READ.BIN differs from 0.7.51.",
+  "hardware_status": "The project owner confirmed the 0.7.56 ranged attack fix on Dreamcast. Individual test cases were not itemized.",
+  "automatic": {
+    "catalog_run": 50619580097,
+    "url": "https://github.com/retro-trans/retro-trans-tools/actions/runs/50619580097",
+    "conclusion": "success",
+    "public_manifest_matches": true,
+    "staged_and_live_routes_match": true,
+    "version": "0.7.56",
+    "source_commit": "149ba777d6f9d733fe6ac03ee510a9480cb34369",
+    "executable_sha256": "6cb6959f4492aab140d70e28af2757cfda57bf0a3c9513e63abc8056fce445a4",
+    "format": "DCP",
+    "client": "Retro Trans Tools 0.5.28 Windows",
+    "automatic": "live",
+    "routes": [
+      {
+        "source_version": "original",
+        "input": ".cue",
+        "patch": "Rayblade-English-v0.7.56.dcp",
+        "patch_sha256": "567e6a1b6e0611d23d9acf7853d4ddc56fbf7fb34c29f04f3f6985f4138d5441",
+        "target_tree_sha256": "6879490c8da3ebfdef3595861971b65d2672d5070900c7a3bb8ff3b8f2baf1fd",
+        "bootsector_invariant_sha256": "05aadce6ab93f677cb121cbb1c7135d34ef516848976e66d4fdad81597148853",
+        "all_game_files_verified": 140,
+        "audio_tracks_preserved": true,
+        "output_files_match": true,
+        "source_preserved": true
+      },
+      {
+        "source_version": "0.7.51",
+        "input": ".gdi",
+        "patch": "Rayblade-English-v0.7.51-to-v0.7.56-upgrade.dcp",
+        "patch_sha256": "ce7863825f9e7a5d2d33b1f0ad2bca3c8472d3faadc7ec605e8e8efb753e974c",
+        "target_tree_sha256": "6879490c8da3ebfdef3595861971b65d2672d5070900c7a3bb8ff3b8f2baf1fd",
+        "bootsector_invariant_sha256": "05aadce6ab93f677cb121cbb1c7135d34ef516848976e66d4fdad81597148853",
+        "all_game_files_verified": 140,
+        "audio_tracks_preserved": true,
+        "output_files_match": true,
+        "source_preserved": true
+      }
+    ],
+    "output_files": {
+      "disc.gdi": {
+        "bytes": 147,
+        "sha256": "1afc9826037987a5857c8f1b502a841dce972f74ff5442d143adc9ea288c022f"
+      },
+      "track01.bin": {
+        "bytes": 705600,
+        "sha256": "7b1aa484d8182e4cde8df5e9d7027d15e653528948c1c4ad5f62e940124f2664"
+      },
+      "track02.raw": {
+        "bytes": 2036832,
+        "sha256": "6048a4e8afe13531b53581b879be8f157687f64d590bfaced522a8908d2b2d50"
+      },
+      "track03.bin": {
+        "bytes": 26497632,
+        "sha256": "3a2c0de1e9425ac747016dba54cfe9fdee579ca8c43b78fb4ebad348b408cd7c"
+      },
+      "track04.raw": {
+        "bytes": 1860432,
+        "sha256": "66de529d83c27de27f54a54b41487e04cff061b2d19269da51f7682893f15fdf"
+      },
+      "track05.bin": {
+        "bytes": 1156697136,
+        "sha256": "d1521a8886571db753127d153be06484f00de63b15f6f17a6ba9eea7df258509"
+      }
+    },
+    "native_checks": "docs/attack-clip-bounds.json",
+    "hardware_status": "The project owner confirmed the 0.7.56 ranged attack fix on Dreamcast. Individual test cases were not itemized.",
+    "limits": [
+      "Stage 9 CG issue #5, Chapter 6 save label overlap and one unidentified room tag.",
+      "503 held story rows, independent proofreading, full routes and extended sessions remain open."
+    ]
+  },
+  "community": "https://discord.gg/nZBZfTDfCP"
+}

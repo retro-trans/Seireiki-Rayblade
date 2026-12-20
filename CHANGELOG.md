@@ -3,6 +3,8 @@
 ## 0.7.56 — Dreamcast ranged attack fix (2026-12-20)
 
 - The project owner confirmed that the clipping fix works on hardware. The public DCPs preserve the tested 0.7.56 game files and restore long-range attack animations. Use the full patch with the original Japanese CUE/BIN or the upgrade from the last public v0.7.51 DCP-built GDI. See the [release notes](docs/releases/v0.7.56.md).
+- Published [v0.7.56](https://github.com/retro-trans/Seireiki-Rayblade/releases/tag/v0.7.56) as the latest stable release. Verified the ten downloads against their SHA-256 checksums. The [Automatic catalog refresh](https://github.com/retro-trans/retro-trans-tools/actions/runs/50619580097) passed.
+- Retro Trans Tools 0.5.28 on Windows selected, downloaded and applied both DCPs from the live catalog. Both routes matched the tested build across all 140 files, boot metadata, CD audio and the sizes and SHA-256 hashes of the GDI and all five tracks. See the [publication record](docs/releases/v0.7.56-publication.json).
 
 ### Local test (2026-12-17)
 

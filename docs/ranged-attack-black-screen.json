@@ -136,7 +136,9 @@
   ],
   "new_build_created": true,
   "fix_claimed": true,
-  "release_published": false,
+  "release_published": true,
+  "public_release": "https://github.com/retro-trans/Seireiki-Rayblade/releases/tag/v0.7.56",
+  "publication_record": "docs/releases/v0.7.56-publication.json",
   "video_follow_up": {
     "review_date": "2026-11-28",
     "record": "docs/ranged-attack-video-0750.json",
@@ -241,7 +243,7 @@
     "purpose": "Cap mode 2 inclusive maxima to the 20 by 15 tile viewport. Split-screen dispatcher replays produced row 17 for both panes. The documented maximum is 14.",
     "hardware_result": "Project owner confirmed success on 2026-12-20. The clip bounds fix is the only game change from 0.7.51.",
     "fix_claimed": true,
-    "release_published": false
+    "diagnostic_package_published": false
   },
   "frame_path_audit_20261210": {
     "tool": "tools/audit_attack_frame_paths.py",
